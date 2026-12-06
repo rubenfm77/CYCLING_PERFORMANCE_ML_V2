@@ -144,16 +144,26 @@ print(f"  can compare years : {g['can_compare_years']}")
 assert not g["can_compare_years"], \
     "the gate claimed a year-over-year watts comparison is possible"
 assert 2025 not in g["comparable_years"], \
-    "2025 was called comparable on 3 readings inside one December week"
-assert g["first_month"] == "2025-12", f"window starts {g['first_month']}"
+    "2025 was called comparable on 2 in-window readings inside one month"
+# The gate counts only 18-25 min peak-meter windows — the protocol actually
+# trained, the same constants the Training page charts. Recompute the count
+# here so a window that quietly widens (a 5-min peak standing next to a 20-min
+# test) fails this test instead of a chart.
+_pm_w = pd.to_numeric(s["icu_pm_ftp_watts"], errors="coerce")
+_pm_s = pd.to_numeric(s["icu_pm_ftp_secs"], errors="coerce")
+assert g["n_measured"] == int((_pm_w.notna()
+                               & _pm_s.between(1080, 1500)).sum()), \
+    "the gate's reading count is not the 18-25 min window count"
+# The full Intervals.icu backfill (2026-12-06) reaches 2015; the earliest
+# in-window threshold reading in it is 2018-06. The old pin was 2025-12 —
+# true only because the file held no intervals rows before 2025.
+assert g["first_month"] == "2018-06", f"window starts {g['first_month']}"
 # The window may only stretch as far as the calendar allows: from the fixed
-# start (asserted above) to this month, inclusive. The old bound was a
-# snapshot (<= 10 months, written in September) and turned into a false
-# failure every month that passed; the claim is "nothing before Dec 2025",
-# and elapsed months is what makes the bound live.
+# start (asserted above) to this month, inclusive. Elapsed months is what
+# keeps the bound live instead of a snapshot that rots every month.
 _now = pd.Timestamp.now()
-_elapsed = (_now.year - 2025) * 12 + (_now.month - 12) + 1
-assert g["n_months"] <= _elapsed, "the threshold window has grown beyond Dec 2025"
-print("gate refuses the comparison and explains why: OK")
+_elapsed = (_now.year - 2018) * 12 + (_now.month - 6) + 1
+assert g["n_months"] <= _elapsed, "the threshold window has grown past the calendar"
+print("gate refuses the comparison, on the 18-25 min window only: OK")
 
 print("\nAll year-over-year evolution checks passed.")

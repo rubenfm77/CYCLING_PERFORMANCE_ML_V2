@@ -22,10 +22,12 @@ What it produces, for one selected type:
                    clear MIN_CELL_N, because 5 sessions against 1 is not a
                    change, it is noise;
   * watts_gate() - the honest statement about the OUTCOME side. Measured
-                   threshold watts do not exist before Dec 2025, so there is no
-                   year-over-year watts comparison to draw for 2019-2025. This
-                   function returns the counts so the UI can show the gap
-                   rather than quietly omit it.
+                   threshold watts (18-25 min peak-meter windows only) reach
+                   back to 2018-06 in the full history, but only 2026 clears
+                   the comparable-year floors, so there is still no
+                   year-over-year watts comparison to draw. This function
+                   returns the counts so the UI can show the gap rather than
+                   quietly omit it.
 
 Metric choice is deliberate. `power_np` is NOT offered: intervals.icu's
 normalised power is present for 139/139 rows in 2020 but only 30/141 in 2026,
@@ -48,6 +50,8 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+
+from core.data import FTP_AUTO_MAX_S, FTP_AUTO_MIN_S
 
 # A year-point needs this many sessions in its (type x duration class x year)
 # cell before it is drawn at all. Below this, one all-out ride moves the median
@@ -172,7 +176,10 @@ def prep(df: pd.DataFrame) -> pd.DataFrame:
     for k in METRIC_KEYS:
         out[k] = _num(df.loc[keep], k)
     # Carried for the outcome gate only — never plotted as a training metric.
+    # The window travels with the watts so the gate can refuse to mix a 5-min
+    # peak with a 20-min one (the same 18-25 min rule views/training.py uses).
     out["icu_pm_ftp_watts"] = _num(df.loc[keep], "icu_pm_ftp_watts")
+    out["icu_pm_ftp_secs"] = _num(df.loc[keep], "icu_pm_ftp_secs")
     return out.reset_index(drop=True)
 
 
@@ -307,21 +314,33 @@ def fmt_delta(metric: str, v) -> str:
 def watts_gate(s: pd.DataFrame) -> dict:
     """The outcome side, stated honestly.
 
-    Threshold watts are MEASURED only from Dec 2025. There is therefore no
-    year-over-year threshold comparison for 2019-2025 — not a weak one, not a
-    modelled one, none.
+    A threshold reading is the peak-meter value AND its window: only efforts of
+    FTP_AUTO_MIN_S to FTP_AUTO_MAX_S (18-25 min — the protocol actually trained,
+    the same constants views/training.py charts) count. Any-window counting let
+    a 5-min peak stand next to a 20-min test, and windows must never mix.
 
-    "Comparable year" is deliberately strict, and an earlier looser version of
-    this gate got it wrong: counting any year with >= 3 readings declared 2025
-    comparable on the strength of 3 sessions, all inside one December week,
-    and then claimed a year-over-year watts comparison existed. It does not.
-    A year has to carry enough readings to have a stable median AND spread
-    across enough months to represent the year, so both gates apply.
+    On the full Intervals.icu history (backfilled 2026-12-06) readings reach
+    back to 2018-06, but a year only counts as comparable when it carries
+    enough readings for a stable median AND spread across enough months.
+    Before the backfill the dataset held only 2025+ rows, which is why older
+    versions of this gate said the measurement "starts Dec 2025" — that was a
+    property of the file, not of the athlete's history.
+
+    "Comparable year" stays deliberately strict: an earlier looser version
+    counted any year with >= 3 readings and declared 2025 comparable on the
+    strength of 3 sessions inside one December week. MIN_WATTS_YEAR_N and
+    MIN_WATTS_YEAR_MONTHS both apply, or the year is not comparable.
     """
     if s is None or not len(s):
         return {}
-    pm = s[pd.to_numeric(s["icu_pm_ftp_watts"], errors="coerce").notna()] \
-        if "icu_pm_ftp_watts" in s.columns else s.iloc[0:0]
+    if "icu_pm_ftp_watts" in s.columns:
+        _w = pd.to_numeric(s["icu_pm_ftp_watts"], errors="coerce")
+        _sec = (pd.to_numeric(s["icu_pm_ftp_secs"], errors="coerce")
+                if "icu_pm_ftp_secs" in s.columns
+                else pd.Series(np.nan, index=s.index))
+        pm = s[_w.notna() & _sec.between(FTP_AUTO_MIN_S, FTP_AUTO_MAX_S)]
+    else:
+        pm = s.iloc[0:0]
     if not len(pm):
         return {"n_measured": 0, "can_compare_years": False, "comparable_years": [],
                 "by_year": {}, "by_year_months": {}, "first_month": None,

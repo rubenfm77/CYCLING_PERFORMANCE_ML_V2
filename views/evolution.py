@@ -14,10 +14,11 @@ Data source is ctx.df_all, deliberately. The sidebar range filter defaults to
 entire subject has been filtered away. The range is disclosed in the header
 instead of being silently ignored.
 
-The outcome side is stated as a wall, not a gap. Measured threshold watts begin
-in Dec 2025, so there is no year-over-year watts comparison for 2019-2025 to
-make — this page says so with the counts that prove it, rather than leaving the
-absence to be noticed.
+The outcome side is stated as a wall, not a gap. Measured threshold watts
+(18-25 min peak-meter windows) reach back to 2018-06 in the full history, but
+only 2026 clears the comparable-year floors, so there is no year-over-year
+watts comparison to make — this page says so with the counts that prove it,
+rather than leaving the absence to be noticed.
 """
 
 import numpy as np
@@ -27,6 +28,7 @@ import streamlit as st
 
 from core.components import (callout, dataframe, legend, metric_card, page_header,
                              section, show)
+from core.data import FTP_AUTO_MAX_S, FTP_AUTO_MIN_S
 from core.interval_data import read_intervals
 from core.theme import C, H_PAIR, H_STD, MAIN_TYPES, style_figure
 from ml import interval_watts as iw
@@ -695,22 +697,27 @@ def render(head, ctx):
         if g.get("n_measured"):
             by_year = g["by_year"]
             yr_txt = ", ".join(f"**{y}: {n:,}** reading(s)" for y, n in sorted(by_year.items()))
+            comp = g["comparable_years"]
+            comp_txt = ", ".join(str(y) for y in comp) if comp else "none"
             callout(
-                "Year-over-year threshold watts do not exist",
-                f"Threshold watts are measured, not modelled, and the measurement only "
-                f"starts in **{g['first_month']}** — {yr_txt}. "
-                f"That is **{g['n_months']} months** in total. Every year before "
-                f"{min(by_year)} has no threshold number at all, so there is nothing to "
-                f"compare 2019–{max(by_year) - 1} against. "
-                f"{', '.join(str(y) for y in g['years_without'])} contribute training "
-                f"data but no watts outcome.",
+                "Year-over-year threshold watts cannot be compared",
+                f"Threshold watts are measured, not modelled: **{g['n_measured']:,}** "
+                f"readings of {FTP_AUTO_MIN_S // 60}–{FTP_AUTO_MAX_S // 60} min "
+                f"peak-meter efforts, from **{g['first_month']}** to "
+                f"**{g['last_month']}** — {g['n_months']} months in total. "
+                f"By year: {yr_txt}. A year counts as comparable only with ≥ "
+                f"{yoy.MIN_WATTS_YEAR_N} readings across ≥ "
+                f"{yoy.MIN_WATTS_YEAR_MONTHS} distinct months, and a comparison "
+                f"needs two such years — the years that reach it: **{comp_txt}**. "
+                f"{', '.join(str(y) for y in g['years_without'])} contribute "
+                f"training data but no threshold reading in this window.",
                 C["red"], "🚧")
             st.caption(
                 "This page therefore compares the TRAINING — how long, how hard, how "
-                "often, at what temperature — across all eight years, and refuses to "
+                "often, at what temperature — across the whole history, and refuses to "
                 "draw a watts line that the measurements do not support. A modelled "
                 "proxy was tried here once and was wrong: normalised power is present "
-                "for 139 of 139 sessions in 2020 but only 30 of 141 in 2026, so it "
+                "for 139 of 207 sessions in 2020 but only 26 of 188 in 2026, so it "
                 "stops mid-series for a data reason, not a physiological one."
             )
         else:

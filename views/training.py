@@ -334,9 +334,11 @@ def render(head, ctx):
     # 188 of the 2026 sessions, so that silently plotted AVERAGE ride power and
     # called it FTP. It looked plausible and meant nothing.
     #
-    # Both of these fields exist only from 2025 onward. There is no honest
-    # pre-2025 threshold number in this dataset — the series starts late on
-    # purpose rather than being back-filled with a proxy.
+    # Both fields ride on the peak-meter; before the 2026-12-06 full backfill
+    # they existed only on 2025+ rows, so the series started late on purpose
+    # rather than being back-filled with a proxy. The history now reaches 2018,
+    # and the 18-25 min window above is what keeps every month of it the same
+    # measurement.
     PM_LO, PM_HI = FTP_AUTO_MIN_S, FTP_AUTO_MAX_S
     _pm_w = _num(df_all, "icu_pm_ftp_watts")
     _pm_s = _num(df_all, "icu_pm_ftp_secs")

@@ -984,3 +984,70 @@ before any page code runs.
   new Evolution tab. Overlap should be resolved on the athlete's word.
 - eFTP retargeting: 241 W in the 10-20 min class is still a median of detected
   efforts, not a validated threshold test. Do not call it eFTP.
+
+## 17. Full Intervals.icu backfill - 2015 to today (2026-12-06)
+
+### 17a. What was appended
+
+- 1159 -> **1958 rows** (+799), 2015-06-17 -> 2026-12-06, one row per date.
+- Source: `/api/v1/athlete/i469810/activities` all-time - the same endpoint
+  `load_data`'s 60-day overlay reads. 1957 activities, 21 Walk excluded,
+  1936 cycling.
+- Same-date candidates: 624 exact + 258 relative matches skipped (re-uploads,
+  not double days), 16 ambiguous skipped under the one-row-per-date rule;
+  3 dates carried >1 new ride and kept the longest (2015-11-22, 2019-06-04,
+  2021-11-25).
+- The 7-ride seam (2026-09-23 -> 10-04) is closed, all 7 present.
+- Originals preserved cell-for-cell; backup at
+  `C:\Users\Painkiller\AppData\Local\Temp\opencode\combined_training_data.backup-20261206.csv`.
+
+### 17b. Labels
+
+- New rows carry only the athlete's own words: 11 AEROBIC BASE, 7 FTP,
+  3 BILLAT from Description/paired events; 778 blank for the runtime chain.
+- Sickness override (standing instruction): every ride >= 2026-11-15 forced
+  AEROBIC BASE - 6 rides, applied last, carried onto the API twins at runtime
+  (`labels_carried: 6`).
+- Runtime chain on the merged frame (1887 rows after the designed 71-dupe
+  drop): workout 1059, auto-base 388, **unlabelled 432**, event-date 4,
+  auto-ftp 2, auto-billat 2.
+
+### 17c. The "threshold watts start Dec 2025" premise was the file's, not the data's
+
+- Backup audit: all 257 intervals-sourced rows were 2025+ (40 in 2025,
+  217 in 2026). Pre-2025 rows came from Strava/TP and never carried intervals
+  fields - so "no honest pre-2025 threshold number" described the file, not
+  the athlete's history.
+- The full history carries real peak-meter readings from **2018-06** (windows
+  5 min -> 65 min, watts 139-310, plausible against session averages).
+- `watts_gate()` now counts only **18-25 min** windows (`FTP_AUTO_MIN_S` /
+  `FTP_AUTO_MAX_S` - the same constants the Training page charts; windows must
+  never mix). `prep()` carries `icu_pm_ftp_secs` for it.
+- After the filter: 75 in-window readings; by year 2018:4, 2019:7, 2020:1,
+  2021:2, 2025:2, 2026:59. Only 2026 clears >=12 readings across >=3 months,
+  so `can_compare_years` stays False, the refusal wall stands, and the
+  `first_month` pin moves 2025-12 -> 2018-06.
+- Wall text rewritten with verified counts (NP caption: 139/207 in 2020,
+  26/188 in 2026; history spans 2015-2026). `test_year_over_year` gained the
+  window-discipline assert: gate count == recomputed 18-25 min count.
+
+### 17d. Suite and verification
+
+- **30/32.** The two failures (`test_fade_honesty` "slope disagrees",
+  `test_fitness_billat_reps` "five BILLAT days" / "295 -> 323 W") are
+  pre-existing - reproduced on clean HEAD with the CSV stashed.
+- Run note: the suite is script-style (module-level checks + sys.exit).
+  Run it with `python -c "from tests import X"`. pytest cannot collect it -
+  pytest 9 INTERNALERRORs on the module-level SystemExit.
+
+### 17e. Still open
+
+- **432 rides unlabelled at runtime** (`label_source=unlabelled`): power
+  present, IF >= 0.75, no athlete label - mostly historical rides the
+  backfill exposed. Standing rule says unlabelled = AEROBIC BASE, but calling
+  a hard historical ride aerobic base reads false; the instruction was to ask
+  when in doubt. Awaiting the athlete's call.
+- Strava vs intervals.icu conflict (Dec 3 ride missing from intervals, 11 vs
+  8 activities in 4 weeks) - unanswered.
+- `cycling-coach` skill install in this agent - plan shown, awaiting
+  acceptance.
