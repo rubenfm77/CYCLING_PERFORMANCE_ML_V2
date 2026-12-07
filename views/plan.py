@@ -5,14 +5,16 @@
 # by — association with n and medians, never a causal claim; (3) three
 # ranked week templates with TSS ranges, quality sessions in the athlete's
 # bins, rest days and the outcome line; (4) the chosen template as
-# intervals.icu paste blocks, one per workout, dated onto next week.
+# intervals.icu paste blocks, one per workout, dated onto next week —
+# shown for copy-paste AND postable straight to the calendar with an
+# explicit, confirmed button (core.data.post_events).
 
 import pandas as pd
 import streamlit as st
 
 from core.components import (callout, dataframe, metric_card, page_header,
                              section)
-from core.data import fetch_events_between
+from core.data import fetch_events_between, post_events
 from core.theme import C
 from ml import interval_watts as iw
 from ml import plan as PL
@@ -373,7 +375,9 @@ def render(head, ctx):
         "date beside it. Every block carries %FTP and watts at your current "
         f"FTP setting ({ftp_set:.0f} W); steps carry %FTP only so the paste "
         "survives your next FTP change. Recovery days are riding easy or "
-        "rest — the pattern's rest-day count, not a prescription."
+        "rest — the pattern's rest-day count, not a prescription. Or skip "
+        "the copy-paste and post the blocks straight to your calendar with "
+        "the button below — the blocks stay here either way."
     )
     nxt = pd.Timestamp.now().normalize() + pd.Timedelta(
         days=(7 - pd.Timestamp.now().dayofweek) % 7)
@@ -419,6 +423,46 @@ def render(head, ctx):
         st.markdown("**Every interval you would paste, one row each:**")
         dataframe(PL.session_table(paste),
                   height=min(420, 60 + 34 * len(paste)))
+    # ── 6. POST TO INTERVALS.ICU (explicit, confirmed, idempotent) ───────
+    # Nothing is sent until the athlete ticks the box AND clicks; days the
+    # calendar already plans are never written (they were withheld above),
+    # and core.data.post_events re-reads the calendar live before sending,
+    # so a second click skips what the first one posted instead of
+    # duplicating it. The paste blocks above remain for copy-paste.
+    if paste:
+        _ack = st.checkbox(
+            f"Post the {len(paste)} block(s) above to my intervals.icu "
+            "calendar — days your calendar already plans are never touched",
+            key="plan_post_ack")
+        if st.button(f"📅 Post {len(paste)} workouts to intervals.icu",
+                     disabled=not _ack, key="plan_post_btn"):
+            _res = post_events(paste)
+            _done = sum(1 for r in _res if r["ok"])
+            _skip = sum(1 for r in _res if not r["ok"]
+                        and "skipped" in r["detail"])
+            _fail = len(_res) - _done - _skip
+            for r in _res:
+                _mark = ("✅" if r["ok"]
+                         else "⏭️" if "skipped" in r["detail"] else "❌")
+                st.caption(f"{_mark} · {r['date']} — {r['name']}: "
+                           f"{r['detail']}")
+            if _fail:
+                callout("Posting incomplete",
+                        f"{_done} posted, {_skip} skipped, {_fail} failed. "
+                        "The failed days are NOT on your calendar — click "
+                        "again after a look; already-posted days are "
+                        "skipped, never doubled.",
+                        C["red"], icon="❌")
+            else:
+                callout("Posted to intervals.icu",
+                        f"{_done} workout(s) now on your calendar"
+                        + (f" ({_skip} skipped: already planned)"
+                           if _skip else "") + ". The paste blocks above "
+                        "stay available either way.",
+                        C["green"], icon="✅")
+            # The page rendered from the cached calendar — drop it so the
+            # next read sees what was just posted.
+            fetch_events_between.clear()
     import numpy as _np
     _acwr_txt = (f"{stt.get('acwr', float('nan')):.2f}"
                  if _np.isfinite(stt.get("acwr", float("nan"))) else "—")

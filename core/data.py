@@ -263,7 +263,9 @@ def fetch_events_between(date_from: str, date_to: str) -> list | None:
     "paired_activity_id"} — an EMPTY list when the window genuinely holds no
     events, or None when the calendar could not be read (no credentials,
     network failure), so the page can say "unreadable" instead of quietly
-    showing nothing. Read-only: this page never writes to the calendar.
+    showing nothing. Reading always happens here; writing only through the
+    explicit post button in views/plan.py (post_events below), never as a
+    side effect of rendering.
     """
     athlete_id, api_key = _get_api_credentials()
     if not athlete_id or not api_key:
@@ -297,6 +299,96 @@ def fetch_events_between(date_from: str, date_to: str) -> list | None:
             "paired_activity_id": e.get("paired_activity_id"),
         })
     out.sort(key=lambda x: (x["date"], x["name"]))
+    return out
+
+
+def post_events(sessions: list) -> list:
+    """Write pasteable plan sessions to the intervals.icu calendar (WRITE).
+
+    One event per session: `start_date_local` = the session's date,
+    `name` = the session title (training-type family first, so the label
+    chain resolves it on the next load), `description` = the session's own
+    paste text in native intervals.icu format, `category` = "WORKOUT",
+    `type` = "Ride" (the API requires type for WORKOUT events; dates need
+    the T00:00:00 local datetime, not the bare day).
+
+    Safety, in order: the calendar is re-read LIVE before anything is sent
+    (never the cached copy the page renders from) — if that read fails,
+    NOTHING is posted; any date already carrying an event is skipped, so a
+    second click cannot double-post. Returns one result per session
+    {"date", "name", "ok", "detail"}: "posted", "already on the calendar —
+    skipped", or the API's own status/message on failure. Never raises —
+    a failed post is reported as failed, never as done.
+    """
+    empty = [{"date": str(s.get("date") or ""),
+              "name": str(s.get("title") or "").strip() or "Workout",
+              "ok": False, "detail": "no credentials"}
+             for s in sessions]
+    athlete_id, api_key = _get_api_credentials()
+    if not athlete_id or not api_key:
+        return empty
+    dates = sorted({str(s["date"]) for s in sessions if s.get("date")})
+    taken: set = set()
+    if dates:
+        try:
+            r = requests.get(
+                f"https://intervals.icu/api/v1/athlete/{athlete_id}/events",
+                auth=("API_KEY", api_key),
+                params={"oldest": f"{dates[0]}T00:00:00",
+                        "newest": f"{dates[-1]}T23:59:59"},
+                timeout=30,
+            )
+            r.raise_for_status()
+            for e in (r.json() or []):
+                if not isinstance(e, dict):
+                    continue
+                d = e.get("start_date_local") or e.get("start_date")
+                if d:
+                    taken.add(str(d)[:10])
+        except Exception as exc:                              # noqa: BLE001
+            # The safety read failed: refuse to write rather than risk
+            # duplicating a day the athlete already planned.
+            return [{**e, "ok": False,
+                     "detail": f"calendar re-read failed ({exc}) "
+                               "— nothing posted"} for e in empty]
+    out: list = []
+    for s in sessions:
+        date = str(s.get("date") or "")
+        title = str(s.get("title") or "").strip() or "Workout"
+        if not date:
+            out.append({"date": "", "name": title, "ok": False,
+                        "detail": "session has no date — nothing posted"})
+            continue
+        if date in taken:
+            out.append({"date": date, "name": title, "ok": False,
+                        "detail": "already on the calendar — skipped"})
+            continue
+        try:
+            r = requests.post(
+                f"https://intervals.icu/api/v1/athlete/{athlete_id}/events",
+                auth=("API_KEY", api_key),
+                json={"start_date_local": f"{date}T00:00:00",
+                      "name": title,
+                      "description": str(s.get("text") or ""),
+                      "category": "WORKOUT", "type": "Ride"},
+                timeout=30,
+            )
+        except Exception as exc:                              # noqa: BLE001
+            out.append({"date": date, "name": title, "ok": False,
+                        "detail": f"failed: {exc}"})
+            continue
+        if 200 <= r.status_code < 300:
+            taken.add(date)
+            out.append({"date": date, "name": title, "ok": True,
+                        "detail": "posted"})
+        else:
+            body = ""
+            try:
+                body = str((r.json() or {}).get("message") or r.text)
+            except Exception:                                 # noqa: BLE001
+                body = str(getattr(r, "text", "") or "")
+            out.append({"date": date, "name": title, "ok": False,
+                        "detail": f"API {r.status_code}: {body[:160]}"})
     return out
 
 
