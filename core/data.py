@@ -370,7 +370,8 @@ def post_events(sessions: list) -> list:
                 json={"start_date_local": f"{date}T00:00:00",
                       "name": title,
                       "description": str(s.get("text") or ""),
-                      "category": "WORKOUT", "type": "Ride"},
+                      "category": s.get("event_category") or "WORKOUT",
+                      "type": "Ride"},
                 timeout=30,
             )
         except Exception as exc:                              # noqa: BLE001
