@@ -621,6 +621,65 @@ def total_secs(items) -> float:
     return tot
 
 
+# ── sets that belong INSIDE the long ride ──────────────────────────────
+# `Durant la 2ª+3ª+4ª hora, m'has d'incloure 3x30" MÀX …` — the coach
+# names the hours a set belongs to. Two things follow from that wording,
+# both agreed with the athlete (2026-12-08):
+#   - one set per hour he names. He compresses `2ª+3ª+4ª` into a single
+#     clause, so the scan finds the pattern once and would render 1 of 3;
+#   - the sets sit INSIDE the length he states. `4h … Completar fins 4h`
+#     is 4h in total (his plan: 4.0h; the athlete rode 3.95h in 2022),
+#     not 4h of steady riding plus the sets on top.
+_HOUR_CLAUSE = re.compile(
+    r"durant\s+la\s+((?:\d\s*[ªº]\s*(?:\+\s*)?)+)\s*hora", re.I)
+_HOUR_NUM = re.compile(r"(\d)")
+_HOUR_SECS = 3600
+
+
+def _hours_named(text: str) -> list:
+    """Hours the coach names in `durant la Nª hora` clauses, sorted."""
+    hours = []
+    for m in _HOUR_CLAUSE.finditer(text):
+        hours.extend(int(n) for n in _HOUR_NUM.findall(m.group(1)))
+    return sorted(set(hours))
+
+
+def _place_by_hour(items, hours):
+    """Opening steady step + repeat blocks -> sets inside their hours.
+
+    The section must be exactly [long steady, repeats…] and the steady a
+    whole number of hours long; otherwise nothing is touched, so a workout
+    this rule does not describe keeps the shape the scan gave it. Every
+    hour still totals its own length, so the session keeps its planned
+    duration — only where the sets sit changes.
+    """
+    if not hours or not items or items[0][0] != "step":
+        return items
+    steady = items[0]
+    reps = [it for it in items[1:] if it[0] == "repeat"]
+    if len(reps) != len(items) - 1 or steady[1] < 2 * _HOUR_SECS:
+        return items
+    if steady[1] % _HOUR_SECS or max(hours) * _HOUR_SECS > steady[1]:
+        return items
+    if any(total_secs([r]) >= _HOUR_SECS for r in reps):
+        return items
+    if len(reps) != len(hours):
+        if len(reps) != 1:
+            return items              # more than one block: do not guess
+        reps = reps * len(hours)      # one clause covers every hour named
+    out, used = [], 0
+    for h in range(1, int(steady[1] // _HOUR_SECS) + 1):
+        if h in hours:
+            out.append(reps[used])
+            used += 1
+            rest = _HOUR_SECS - total_secs([reps[used - 1]])
+            if rest > 0:
+                out.append(("step", rest, steady[2]))
+        else:
+            out.append(("step", _HOUR_SECS, steady[2]))
+    return out
+
+
 def parse(text: str) -> dict:
     """Coach's prose -> {'steps': [...], 'residue': [...], 'notes': [...]}.
 
@@ -653,6 +712,14 @@ def parse(text: str) -> dict:
         items, res = _scan(body, label)
         residue.extend(f"[{label}] {r}" for r in res)
         parsed.append((label, items))
+
+    # sets the coach placed inside a stated session length -> inside it
+    hours = _hours_named(text)
+    if hours:
+        for i, (label, items) in enumerate(parsed):
+            placed = _place_by_hour(items, hours)
+            if placed is not items:
+                parsed[i] = (label, placed)
 
     # CD with a stated session total -> cooldown = total - ridden so far
     if cd_total is not None:
