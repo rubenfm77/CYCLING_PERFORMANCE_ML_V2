@@ -9,6 +9,8 @@
 # shown for copy-paste AND postable straight to the calendar with an
 # explicit, confirmed button (core.data.post_events).
 
+import os
+
 import pandas as pd
 import streamlit as st
 
@@ -152,6 +154,128 @@ def _split_dated(dated, plan_dates):
     return paste, held
 
 
+# ── Ruta Minera 2027 build ──────────────────────────────────────────────
+# The race build (Berga, Sat 2027-09-25): 129 sessions replayed from the
+# athlete's OWN 2021-2022 prescriptions, watts scaled to his real current
+# eFTP. Displayed as intervals.icu paste blocks — copy-paste, or posted with
+# the explicit confirmed button at the end (idempotent: core.data.post_events
+# re-reads the calendar live first, so a second click skips the first one's
+# work instead of duplicating it).
+_RUTA_CSV = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    "data", "ruta_minera_2027_plan.csv")
+
+
+@st.cache_data(show_spinner=False)
+def _ruta_frame() -> pd.DataFrame | None:
+    """The build table, or None when the file has not been generated."""
+    if not os.path.exists(_RUTA_CSV):
+        return None
+    try:
+        return pd.read_csv(_RUTA_CSV)
+    except Exception:                                          # noqa: BLE001
+        return None
+
+
+def _render_ruta(plan: pd.DataFrame) -> None:
+    """Week blocks + per-day watts paste blocks + the post button.
+
+    Read-only except for that one button. Every number on screen comes from
+    the CSV: TSS/IF copied from the source prescriptions, watts already
+    scaled by build_ruta_plan_2027.py — this page never recomputes them.
+    """
+    d = pd.to_datetime(plan["date"])
+    race = plan[plan["category"] == "RACE"]
+    tss = pd.to_numeric(plan["planned_tss"], errors="coerce")
+    weeks = list(dict.fromkeys(plan["iso_week"]))
+
+    c0 = st.columns(4)
+    with c0[0]:
+        metric_card("Sessions", f"{len(plan)}",
+                    f"{len(plan) - len(race)} workouts + race day",
+                    accent=C["accent"])
+    with c0[1]:
+        metric_card("Weeks", f"{len(weeks)}",
+                    f"{d.min():%d %b %Y} → {d.max():%d %b %Y}",
+                    accent=C["muted"])
+    with c0[2]:
+        metric_card("Planned TSS", f"{tss.sum():,.0f}",
+                    "copied from your own prescriptions",
+                    accent=C["green"])
+    with c0[3]:
+        metric_card("Watts scale", "×0.83",
+                    "coach 270 W → your 224 W eFTP, constant",
+                    accent=C["muted"])
+    st.caption(
+        "Replayed from your own 2021-2022 prescriptions: every TSS and IF "
+        "below is copied from the source session, never invented. Watts are "
+        "the coach's numbers scaled to your real current eFTP — 224 W "
+        "against his 270 W base — held constant across the whole build, so "
+        "no future fitness is assumed. Low-cadence blocks ride at 80-90 rpm "
+        "instead of 40-60, and one row per date."
+    )
+
+    for wk in weeks:
+        g = plan[plan["iso_week"] == wk]
+        wk_tss = pd.to_numeric(g["planned_tss"], errors="coerce").sum()
+        label = f"{wk} · {g['phase'].iloc[0]} · {len(g)} session(s)"
+        if wk_tss:
+            label += f" · {wk_tss:.0f} TSS"
+        with st.expander(label, expanded=False):
+            for _, r in g.iterrows():
+                _txt = r["paste"] if isinstance(r["paste"], str) else ""
+                _t = r["planned_tss"]
+                _hdr = (f"{pd.Timestamp(r['date']):%a %d %b} · "
+                        f"{r['posted_name']}"
+                        + (f" · {float(_t):.0f} TSS"
+                           if pd.notna(_t) else " · race day"))
+                st.markdown(f"**{_hdr}**")
+                if _txt:
+                    st.code(_txt, language="text")
+                else:
+                    st.caption(
+                        "No coach text on the source row — nothing to paste.")
+
+    _sessions = [{
+        "date": str(r["date"]),
+        "title": str(r["posted_name"]),
+        "text": r["paste"] if isinstance(r["paste"], str) else "",
+        "event_category": "RACE_A" if r["category"] == "RACE" else "WORKOUT",
+    } for _, r in plan.iterrows()]
+    _ready = sum(1 for s in _sessions if s["text"])
+    st.markdown("**Post the build to your intervals.icu calendar**")
+    _ack = st.checkbox(
+        f"Post all {len(_sessions)} days to my intervals.icu calendar — "
+        "days your calendar already plans are never touched",
+        key="ruta_post_ack")
+    if st.button(f"📅 Post {len(_sessions)} days to intervals.icu",
+                 disabled=not _ack, key="ruta_post_btn"):
+        _res = post_events(_sessions)
+        _done = sum(1 for x in _res if x["ok"])
+        _skip = sum(1 for x in _res if not x["ok"]
+                    and "skipped" in x["detail"])
+        _fail = len(_res) - _done - _skip
+        for x in _res:
+            _mark = ("✅" if x["ok"]
+                     else "⏭️" if "skipped" in x["detail"] else "❌")
+            st.caption(f"{_mark} · {x['date']} — {x['name']}: {x['detail']}")
+        if _fail:
+            callout("Posting incomplete",
+                    f"{_done} posted, {_skip} skipped, {_fail} failed. The "
+                    "failed days are NOT on your calendar — click again "
+                    "after a look; already-posted days are skipped, never "
+                    "doubled.",
+                    C["red"], icon="❌")
+        else:
+            callout("Posted to intervals.icu",
+                    f"{_done} day(s) now on your calendar"
+                    + (f" ({_skip} skipped: already planned)"
+                       if _skip else "")
+                    + f". {_ready} of them carry watts steps.",
+                    C["green"], icon="✅")
+        fetch_events_between.clear()
+
+
 def render(head, ctx):
     df_all = ctx.df_all
     page_header(
@@ -161,6 +285,20 @@ def render(head, ctx):
         "fitness, what the fitness model did next, and the patterns ranked "
         "by that — with n attached so small samples read as small.",
     )
+
+    # ── 0. RUTA MINERA 2027 (the build this page exists to carry) ─────────
+    # Top of the page because it is the plan being executed. Everything
+    # below the header is the association analysis it has always been —
+    # the build only sits above it, it does not replace any of it.
+    _ruta = _ruta_frame()
+    if _ruta is None:
+        callout("Build table not found",
+                "`data/ruta_minera_2027_plan.csv` is missing — run "
+                "`build_ruta_plan_2027.py` to regenerate it. The analysis "
+                "below is unaffected.",
+                C["yellow"], icon="⏸️")
+    else:
+        _render_ruta(_ruta)
 
     W = WP.weekly_frame(df_all)
     if not len(W):

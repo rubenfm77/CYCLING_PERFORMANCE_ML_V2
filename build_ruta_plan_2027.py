@@ -29,6 +29,7 @@ RACE = pd.Timestamp("2027-09-25")
 sys.path.insert(0, ROOT)
 os.chdir(ROOT)
 from core.data import _label_from_description  # noqa: E402
+from ml.coach_watts import parse as coach_parse  # noqa: E402
 
 # ── his taxonomy -> our categories + chain-safe display names ───────────
 # Name rule: our category leads, no LONGER known token may appear later in
@@ -109,7 +110,8 @@ def phase_of(iy: int, iw: int) -> str:
 
 
 # ── source prescriptions ────────────────────────────────────────────────
-cols = ["date", "Title", "tss", "if_score", "duration_secs"]
+cols = ["date", "Title", "tss", "if_score", "duration_secs",
+        "WorkoutDescription"]
 df = pd.read_csv(os.path.join(ROOT, "data", "combined_training_data.csv"),
                  low_memory=False, usecols=lambda c: c in set(cols))
 df["date"] = pd.to_datetime(df["date"], errors="coerce")
@@ -189,6 +191,34 @@ plan.insert(1, "weekday", pd.to_datetime(plan["date"]).dt.day_name())
 iso = pd.to_datetime(plan["date"]).dt.isocalendar()
 plan.insert(2, "iso_week",
             iso.year.astype(str) + "-W" + iso.week.astype(str).str.zfill(2))
+
+# ── intervals.icu paste block: watts steps + the coach's own prose ──────
+# The steps are what Wahoo parses (watts only, no cadence). The coach's
+# prose (nutrition, HR cap, purpose) rides along underneath — the athlete
+# chose to keep it visible on the device (2026-12-08).
+_desc = {(r["date"].strftime("%Y-%m-%d"), str(r["Title"])): r
+         for _, r in src.iterrows()}
+
+
+def build_paste(row) -> str:
+    if row["category"] == "RACE":
+        return ""
+    s = _desc.get((row["source_date"], row["original"]))
+    if s is None or pd.isna(s.get("WorkoutDescription")):
+        return ""
+    out = coach_parse(str(s["WorkoutDescription"]))
+    if out["residue"]:
+        raise SystemExit(f"residue on {row['date']}: {out['residue']}")
+    lines = list(out["steps"])
+    if out["notes"]:
+        if lines and lines[-1] != "":
+            lines.append("")
+        lines.append("")
+        lines.extend(out["notes"])
+    return "\n".join(lines).strip("\n")
+
+
+plan["paste"] = [build_paste(r) for _, r in plan.iterrows()]
 
 # ── verification ────────────────────────────────────────────────────────
 errs = []

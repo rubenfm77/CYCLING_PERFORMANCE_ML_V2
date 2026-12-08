@@ -48,7 +48,7 @@ from core.metrics import headline                       # noqa: E402
 # point is not to know in advance what a page module might raise on import; any
 # of it must not be allowed to reach the user as a blank dashboard.
 _VIEW_NAMES = ("evolution", "fitness", "forecast", "interval_watts",
-               "intervals_view", "overview", "plan", "ruta", "sessions",
+               "intervals_view", "overview", "plan", "sessions",
                "training", "trends")
 
 _views, _view_errors = {}, {}
@@ -110,8 +110,6 @@ _SPECS = [
      partial(_render_of("interval_watts"), head, ctx), False),
     ("plan", "📋", "Plan",
      partial(_render_of("plan"), head, ctx), False),
-    ("ruta", "⛰️", "Ruta Minera",
-     partial(_render_of("ruta"), head, ctx), False),
 ]
 
 _pages, _by_slug = [], {}
