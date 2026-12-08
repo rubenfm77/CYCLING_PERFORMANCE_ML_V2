@@ -1,4 +1,4 @@
-"""Build data/ruta_minera_2027_plan.csv — the Ruta Minera build
+"""Build data/race_plan_2027.csv — the 2027 race build
 (2027-09-25, Berga, 154 km / 3.800 m+) generated from the athlete's OWN
 2021-12 + 2022 prescriptions (Title + WorkoutDay rows, n=154).
 
@@ -14,7 +14,7 @@ Skipped: 2022-W34 (France trip), 2022-W35..W36 (no prescriptions),
 
 Taxonomy: his titles -> OUR categories; posted_name must resolve through
 core.data._label_from_description to the same category (asserted).
-Run:  python build_ruta_plan_2027.py   (from the repo root)
+Run:  python build_race_plan_2027.py   (from the repo root)
 """
 import os
 import sys
@@ -23,7 +23,7 @@ from collections import defaultdict
 import pandas as pd
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-OUT_CSV = os.path.join(ROOT, "data", "ruta_minera_2027_plan.csv")
+OUT_CSV = os.path.join(ROOT, "data", "race_plan_2027.csv")
 RACE = pd.Timestamp("2027-09-25")
 
 sys.path.insert(0, ROOT)
@@ -180,8 +180,8 @@ race_date = race_wk + pd.Timedelta(days=5)
 assert race_date == RACE, f"race week lands on {race_date.date()}, not 2027-09-25"
 rows.append({
     "date": race_date, "phase": "RACE WEEK", "category": "RACE",
-    "original": "RUTA MINERA (154KM/3800M+)",
-    "posted_name": "RACE — RUTA MINERA 2027 (154KM/3800M+)",
+    "original": "",   # no source prescription: nothing copied, nothing invented
+    "posted_name": "RACE (154KM/3800M+)",
     "planned_tss": None, "planned_if": None, "dur_min": None,
     "source_date": "",
 })

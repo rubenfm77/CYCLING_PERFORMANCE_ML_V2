@@ -154,35 +154,35 @@ def _split_dated(dated, plan_dates):
     return paste, held
 
 
-# ── Ruta Minera 2027 build ──────────────────────────────────────────────
+# ── 2027 race build ─────────────────────────────────────────────────────
 # The race build (Berga, Sat 2027-09-25): 129 sessions replayed from the
 # athlete's OWN 2021-2022 prescriptions, watts scaled to his real current
 # eFTP. Displayed as intervals.icu paste blocks — copy-paste, or posted with
 # the explicit confirmed button at the end (idempotent: core.data.post_events
 # re-reads the calendar live first, so a second click skips the first one's
 # work instead of duplicating it).
-_RUTA_CSV = os.path.join(
+_PLAN_CSV = os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-    "data", "ruta_minera_2027_plan.csv")
+    "data", "race_plan_2027.csv")
 
 
 @st.cache_data(show_spinner=False)
-def _ruta_frame() -> pd.DataFrame | None:
+def _plan_frame() -> pd.DataFrame | None:
     """The build table, or None when the file has not been generated."""
-    if not os.path.exists(_RUTA_CSV):
+    if not os.path.exists(_PLAN_CSV):
         return None
     try:
-        return pd.read_csv(_RUTA_CSV)
+        return pd.read_csv(_PLAN_CSV)
     except Exception:                                          # noqa: BLE001
         return None
 
 
-def _render_ruta(plan: pd.DataFrame) -> None:
+def _render_plan(plan: pd.DataFrame) -> None:
     """Week blocks + per-day watts paste blocks + the post button.
 
     Read-only except for that one button. Every number on screen comes from
     the CSV: TSS/IF copied from the source prescriptions, watts already
-    scaled by build_ruta_plan_2027.py — this page never recomputes them.
+    scaled by build_race_plan_2027.py — this page never recomputes them.
     """
     d = pd.to_datetime(plan["date"])
     race = plan[plan["category"] == "RACE"]
@@ -247,9 +247,9 @@ def _render_ruta(plan: pd.DataFrame) -> None:
     _ack = st.checkbox(
         f"Post all {len(_sessions)} days to my intervals.icu calendar — "
         "days your calendar already plans are never touched",
-        key="ruta_post_ack")
+        key="plan_post_ack")
     if st.button(f"📅 Post {len(_sessions)} days to intervals.icu",
-                 disabled=not _ack, key="ruta_post_btn"):
+                 disabled=not _ack, key="plan_post_btn"):
         _res = post_events(_sessions)
         _done = sum(1 for x in _res if x["ok"])
         _skip = sum(1 for x in _res if not x["ok"]
@@ -286,19 +286,19 @@ def render(head, ctx):
         "by that — with n attached so small samples read as small.",
     )
 
-    # ── 0. RUTA MINERA 2027 (the build this page exists to carry) ─────────
+    # ── 0. 2027 RACE BUILD (the plan this page exists to carry) ───────────
     # Top of the page because it is the plan being executed. Everything
     # below the header is the association analysis it has always been —
     # the build only sits above it, it does not replace any of it.
-    _ruta = _ruta_frame()
-    if _ruta is None:
+    _plan = _plan_frame()
+    if _plan is None:
         callout("Build table not found",
-                "`data/ruta_minera_2027_plan.csv` is missing — run "
-                "`build_ruta_plan_2027.py` to regenerate it. The analysis "
+                "`data/race_plan_2027.csv` is missing — run "
+                "`build_race_plan_2027.py` to regenerate it. The analysis "
                 "below is unaffected.",
                 C["yellow"], icon="⏸️")
     else:
-        _render_ruta(_ruta)
+        _render_plan(_plan)
 
     W = WP.weekly_frame(df_all)
     if not len(W):
