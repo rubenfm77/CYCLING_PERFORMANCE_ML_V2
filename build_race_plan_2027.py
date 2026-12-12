@@ -222,6 +222,15 @@ def build_paste(row) -> str:
     for i, line in enumerate(lines):
         if re.match(r'^- ?4m30s ?$', line) or re.match(r'^- ?4m30s  ?$', line):
             lines[i] = "- 4m30s 150w"
+    # 20-minute reps: the athlete's current 20-min capacity is 210-220 W
+    # (2026-12-13: "now... 210-220 if lucky"), so anything the coach wrote
+    # above that is brought to 215 W; endurance blocks (<=160 W) untouched.
+    for i, line in enumerate(lines):
+        m20 = re.match(r'^-\s+20m\s+(\d+)(?:-(\d+))?w$', line)
+        if m20:
+            hi = int(m20.group(2) or m20.group(1))
+            if hi > 220:
+                lines[i] = "- 20m 215w"
     return "\n".join(lines).strip("\n")
 
 

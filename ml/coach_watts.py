@@ -27,6 +27,10 @@ WATTS_SCALE = EFTP_NOW / COACH_FTP   # ≈ 0.83
 # [in summer] … now 300w best case scenario". Not scaled — it is already
 # his current capacity, not a coach value written against 270 W FTP.
 MAX_EFFORT_W = 300
+# Seated 10 s stomps: STRENGTH work, not a sprint — the athlete set the range
+# himself on 2026-12-13 ("350-375 range"), above the 300 W 30 s max effort.
+# His own current number, so it is never passed through the coach-FTP scale.
+STOMP_LO, STOMP_HI = 350, 375
 LOW_CAD_RE = re.compile(r"(\d+)\s*-\s*(\d+)\s*rpm", re.I)
 
 
@@ -276,6 +280,10 @@ _RE_ABSORB = re.compile(
 _BLOCK_FILLER = re.compile(r"^\s*(?:de|pujada)\s+", re.I)
 # where a stomp's prose ends: before the recovery that follows it
 _STOMP_END = re.compile(r"\s*\(\d")
+# the athlete's own word for a seated stomp (`SENTAT AMB PINYONS BAIXOS`).
+# Needed inside the reps-with-recovery rule, which outranks the stomp rule on
+# a tie and would otherwise hand a stomp the 30 s max-effort default.
+_SEATED = re.compile(r"sentat|piny[oó]", re.I)
 
 _PUNCT = re.compile(r"^[\s.,;:/()\-+]*$")
 
@@ -479,10 +487,15 @@ def _emit(name, m, body, label, items, residue) -> int:
         n, dur, workw, rdur, rw = m.groups()
         secs, rsecs = parse_dur(dur), parse_dur(rdur)
         if secs:
-            # no watts on the rep (`30"MÀX`, seated stomps) -> the athlete's
-            # own max-effort target; a stated watt is scaled like the rest
-            wtxt = (f"{scale_w(workw)}w" if workw
-                    else f"{MAX_EFFORT_W}w")
+            # no watts on the rep -> the athlete's own number, never scaled:
+            # a seated stomp is STRENGTH work (350-375 W), anything else the
+            # coach left bare (`30"MÀX`) is the 300 W max-effort target.
+            if workw:
+                wtxt = f"{scale_w(workw)}w"
+            elif _SEATED.search(m.group(0)):
+                wtxt = f"{STOMP_LO}-{STOMP_HI}w"
+            else:
+                wtxt = f"{MAX_EFFORT_W}w"
             items.append(("repeat", int(n),
                           [("step", secs, wtxt),
                            ("step", rsecs or 0,
@@ -494,7 +507,8 @@ def _emit(name, m, body, label, items, residue) -> int:
         sm = _STOMP_END.search(body, m.end())
         end = sm.start() if sm else len(body)
         items.append(("repeat", int(m.group(1)),
-                      [("step", int(m.group(2)), f"{MAX_EFFORT_W}w")]))
+                      [("step", int(m.group(2)),
+                        f"{STOMP_LO}-{STOMP_HI}w")]))
     elif name == "ladder":
         steps = _ladder_steps(m.group(2))
         if steps:
