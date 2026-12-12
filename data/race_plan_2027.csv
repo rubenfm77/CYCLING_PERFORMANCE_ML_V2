@@ -1,16 +1,20 @@
 date,weekday,iso_week,phase,category,original,posted_name,planned_tss,planned_if,dur_min,source_date,paste
 2026-12-12,Saturday,2026-W50,REBUILD,AEROBIC BASE,"FONS AERÒBIC (3x30""MÀX 2ª+3ªhora)","AEROBIC BASE (FONS 3X30""MÀX 2ª+3ªHORA)",197.43,0.70822548720567,236.2,2021-12-04,"Main Set
 - 60m 130-135w
-
-3x
 - 30s 300w
-- 4m30s
+- 4m30s 150w
+- 30s 300w
+- 4m30s 150w
+- 30s 300w
+- 4m30s 150w
 
 - 45m 130-135w
-
-3x
 - 30s 300w
-- 4m30s
+- 4m30s 150w
+- 30s 300w
+- 4m30s 150w
+- 30s 300w
+- 4m30s 150w
 
 - 45m 130-135w
 - 60m 130-135w
@@ -31,14 +35,34 @@ sense sobrepassar els 175w
 - 15m 170-185w
 
 Main Set
-
-10x
+- 10s 300w
+- 2m50s 140w
+- 10s 300w
+- 2m50s 140w
+- 10s 300w
+- 2m50s 140w
+- 10s 300w
+- 2m50s 140w
+- 10s 300w
+- 2m50s 140w
+- 10s 300w
+- 2m50s 140w
+- 10s 300w
+- 2m50s 140w
+- 10s 300w
+- 2m50s 140w
+- 10s 300w
+- 2m50s 140w
 - 10s 300w
 - 2m50s 140w
 
 - 15m 170-185w
-
-4x
+- 30s 255w
+- 2m 140w
+- 30s 255w
+- 2m 140w
+- 30s 255w
+- 2m 140w
 - 30s 255w
 - 2m 140w
 
@@ -51,14 +75,16 @@ Cooldown
 - 30m 135-150w
 
 Main Set
-
-4x
+- 3m 220-230w
+- 3m 220-230w
+- 3m 220-230w
 - 3m 220-230w
 
 - 2m 170-185w
 - 10m 135w
-
-4x
+- 3m 220-230w
+- 3m 220-230w
+- 3m 220-230w
 - 3m 220-230w
 
 - 2m 170-185w
@@ -72,22 +98,28 @@ Cooldown
 *CONSUMIR 40-60g/carbs/hora."
 2026-12-20,Sunday,2026-W51,REBUILD,AEROBIC BASE,"FONS AERÒBIC (3x30""MÀX 2ª+3ª+4ªhora)","AEROBIC BASE (FONS 3X30""MÀX 2ª+3ª+4ªHORA)",171.64,0.728440206263183,194.1,2021-12-12,"Main Set
 - 60m 130-135w
-
-3x
 - 30s 300w
-- 4m30s
+- 4m30s 150w
+- 30s 300w
+- 4m30s 150w
+- 30s 300w
+- 4m30s 150w
 
 - 45m 130-135w
-
-3x
 - 30s 300w
-- 4m30s
+- 4m30s 150w
+- 30s 300w
+- 4m30s 150w
+- 30s 300w
+- 4m30s 150w
 
 - 45m 130-135w
-
-3x
 - 30s 300w
-- 4m30s
+- 4m30s 150w
+- 30s 300w
+- 4m30s 150w
+- 30s 300w
+- 4m30s 150w
 
 - 45m 130-135w
 
@@ -104,7 +136,11 @@ sense sobrepassar els 175w
 2026-12-26,Saturday,2026-W52,REBUILD,FATMAX,Fat max intervals (50g/h),FATMAX INTERVALS (50G/H),139.76,0.793721649151805,133.1,2021-12-18,"Warmup
 - 30m 130-140w
 
-Main Set 3x
+Main Set
+- 20m 160-175w
+- 10m 130w
+- 20m 160-175w
+- 10m 130w
 - 20m 160-175w
 - 10m 130w
 
@@ -112,16 +148,20 @@ Cooldown
 - 30m 130-140w"
 2026-12-27,Sunday,2026-W52,REBUILD,AEROBIC BASE,"FONS AERÒBIC (3x30""MÀX 2ª+3ªhora)","AEROBIC BASE (FONS 3X30""MÀX 2ª+3ªHORA)",172.82,0.660937270131447,237.4,2021-12-19,"Main Set
 - 60m 130-135w
-
-3x
 - 30s 300w
-- 4m30s
+- 4m30s 150w
+- 30s 300w
+- 4m30s 150w
+- 30s 300w
+- 4m30s 150w
 
 - 45m 130-135w
-
-3x
 - 30s 300w
-- 4m30s
+- 4m30s 150w
+- 30s 300w
+- 4m30s 150w
+- 30s 300w
+- 4m30s 150w
 
 - 45m 130-135w
 - 60m 130-135w
@@ -139,10 +179,12 @@ sense sobrepassar els 175w
 (mitja)"
 2027-01-02,Saturday,2026-W53,REBUILD,AEROBIC BASE,"FONS AERÒBIC (3x30""MÀX 2ªhora)","AEROBIC BASE (FONS 3X30""MÀX 2ªHORA)",174.42,0.700292032701702,213.4,2021-12-25,"Main Set
 - 60m 130-135w
-
-3x
 - 30s 300w
-- 4m30s
+- 4m30s 150w
+- 30s 300w
+- 4m30s 150w
+- 30s 300w
+- 4m30s 150w
 
 - 45m 130-135w
 - 60m 130-135w
@@ -160,10 +202,12 @@ sense sobrepassar els 175w
 (mitja)"
 2027-01-07,Thursday,2027-W01,BASE,AEROBIC BASE,"FONS AERÒBIC (3x30""MÀX 2ªhora)","AEROBIC BASE (FONS 3X30""MÀX 2ªHORA)",167.17,0.674419201027331,220.5,2022-01-06,"Main Set
 - 60m 130-135w
-
-3x
 - 30s 300w
-- 4m30s
+- 4m30s 150w
+- 30s 300w
+- 4m30s 150w
+- 30s 300w
+- 4m30s 150w
 
 - 45m 130-135w
 - 60m 130-135w
@@ -183,8 +227,8 @@ sense sobrepassar els 175w
 - 30m 130-140w
 
 Main Set
-
-2x
+- 20m 185-200w
+- 15m 130w
 - 20m 185-200w
 - 15m 130w
 
@@ -209,8 +253,10 @@ Sortir amb disponibilitat mitjana de hidrats.
 - 30m 130-140w
 
 Main Set
-
-3x
+- 20m 185-200w
+- 15m 130w
+- 20m 185-200w
+- 15m 130w
 - 20m 185-200w
 - 15m 130w
 
@@ -234,7 +280,9 @@ Sortir amb disponibilitat mitjana de hidrats.
 2027-01-23,Saturday,2027-W03,BASE,SST,SST (2x15'),SST (2X15'),142.33,0.727495516435433,161.4,2022-01-22,"Warmup
 - 45m 130-140w
 
-Main Set 2x
+Main Set
+- 15m 205-220w
+- 15m 130w
 - 15m 205-220w
 - 15m 130w
 
@@ -256,8 +304,16 @@ Sortir amb disponibilitat mitjana de hidrats.
 - 10m 155-160w
 
 Main Set
-
-6x
+- 4m 220w
+- 4m 130w
+- 4m 220w
+- 4m 130w
+- 4m 220w
+- 4m 130w
+- 4m 220w
+- 4m 130w
+- 4m 220w
+- 4m 130w
 - 4m 220w
 - 4m 130w
 
@@ -271,7 +327,11 @@ Cooldown
 2027-01-30,Saturday,2027-W04,BASE,SST,SST (3x12'),SST (3X12'),137.41,0.739264820296835,150.9,2022-01-29,"Warmup
 - 45m 130-140w
 
-Main Set 3x
+Main Set
+- 12m 205-220w
+- 8m 130w
+- 12m 205-220w
+- 8m 130w
 - 12m 205-220w
 - 8m 130w
 
@@ -293,8 +353,14 @@ Sortir amb disponibilitat mitjana de hidrats.
 - 10m 155-160w
 
 Main Set
-
-5x
+- 5m 220w
+- 5m 130w
+- 5m 220w
+- 5m 130w
+- 5m 220w
+- 5m 130w
+- 5m 220w
+- 5m 130w
 - 5m 220w
 - 5m 130w
 
@@ -308,7 +374,9 @@ Cooldown
 2027-02-06,Saturday,2027-W05,BASE,SST,SST (2x20'),SST (2X20'),148.07,0.744724540916914,160.2,2022-02-05,"Warmup
 - 45m 130-140w
 
-Main Set 2x
+Main Set
+- 20m 205-220w
+- 15m 130w
 - 20m 205-220w
 - 15m 130w
 
@@ -338,8 +406,16 @@ Sortir amb disponibilitat mitjana de hidrats.
 - 10m 155-160w
 
 Main Set
-
-6x
+- 5m 220w
+- 5m 130w
+- 5m 220w
+- 5m 130w
+- 5m 220w
+- 5m 130w
+- 5m 220w
+- 5m 130w
+- 5m 220w
+- 5m 130w
 - 5m 220w
 - 5m 130w
 
@@ -353,7 +429,9 @@ Cooldown
 2027-02-14,Sunday,2027-W06,BUILD,SST,SST (2x20'),SST (2X20'),163.31,0.76110745555003,169.2,2022-02-13,"Warmup
 - 45m 130-140w
 
-Main Set 2x
+Main Set
+- 20m 205-220w
+- 15m 130w
 - 20m 205-220w
 - 15m 130w
 
@@ -375,8 +453,16 @@ Sortir amb disponibilitat mitjana de hidrats.
 - 10m 155-160w
 
 Main Set
-
-6x
+- 5m 220w
+- 5m 130w
+- 5m 220w
+- 5m 130w
+- 5m 220w
+- 5m 130w
+- 5m 220w
+- 5m 130w
+- 5m 220w
+- 5m 130w
 - 5m 220w
 - 5m 130w
 
@@ -390,7 +476,11 @@ Cooldown
 2027-02-19,Friday,2027-W07,BUILD,SST,SST (3x15'),SST (3X15'),179.35,0.753750523423008,189.4,2022-02-18,"Warmup
 - 45m 130-140w
 
-Main Set 3x
+Main Set
+- 15m 205-220w
+- 15m 130w
+- 15m 205-220w
+- 15m 130w
 - 15m 205-220w
 - 15m 130w
 
@@ -410,7 +500,17 @@ Sortir amb disponibilitat mitjana de hidrats.
 2027-02-23,Tuesday,2027-W08,BUILD,SPRINTS,END+SPRINT (40-50g/h),SPRINTS + END (40-50G/H),95.02,0.745047675410039,102.7,2022-02-22,"Warmup
 - 30m 130-160w
 
-Main Set 6x
+Main Set
+- 10s 580w
+- 6m50s 130w
+- 10s 580w
+- 6m50s 130w
+- 10s 580w
+- 6m50s 130w
+- 10s 580w
+- 6m50s 130w
+- 10s 580w
+- 6m50s 130w
 - 10s 580w
 - 6m50s 130w
 
@@ -424,8 +524,10 @@ Cooldown
 - 10m 155-160w
 
 Main Set
-
-3x
+- 8m 220w
+- 8m 130w
+- 8m 220w
+- 8m 130w
 - 8m 220w
 - 8m 130w
 
@@ -439,7 +541,13 @@ Cooldown
 2027-02-27,Saturday,2027-W08,BUILD,SST,SST (4x12'),SST (4X12'),158.83,0.769093375560561,161.1,2022-02-26,"Warmup
 - 45m 130-140w
 
-Main Set 4x
+Main Set
+- 12m 205-220w
+- 8m 130w
+- 12m 205-220w
+- 8m 130w
+- 12m 205-220w
+- 8m 130w
 - 12m 205-220w
 - 8m 130w
 
@@ -459,7 +567,21 @@ Sortir amb disponibilitat mitjana de hidrats.
 2027-03-02,Tuesday,2027-W09,BUILD,SPRINTS,END+SPRINT (40-50g/h),SPRINTS + END (40-50G/H),97.81,0.762422886824811,101.0,2022-03-01,"Warmup
 - 16m 130-160w
 
-Main Set 8x
+Main Set
+- 10s 580w
+- 6m50s 130w
+- 10s 580w
+- 6m50s 130w
+- 10s 580w
+- 6m50s 130w
+- 10s 580w
+- 6m50s 130w
+- 10s 580w
+- 6m50s 130w
+- 10s 580w
+- 6m50s 130w
+- 10s 580w
+- 6m50s 130w
 - 10s 580w
 - 6m50s 130w
 
@@ -473,8 +595,10 @@ Cooldown
 - 10m 155-160w
 
 Main Set
-
-3x
+- 10m 220w
+- 6m 130w
+- 10m 220w
+- 6m 130w
 - 10m 220w
 - 6m 130w
 
@@ -489,7 +613,11 @@ Cooldown
 2027-03-06,Saturday,2027-W09,BUILD,SST,SST (3x20'),SST (3X20'),145.75,0.628728089778193,221.2,2022-03-05,"Warmup
 - 45m 130-140w
 
-Main Set 3x
+Main Set
+- 20m 205-220w
+- 10m 130w
+- 20m 205-220w
+- 10m 130w
 - 20m 205-220w
 - 10m 130w
 
@@ -501,7 +629,25 @@ Cooldown
 2027-03-08,Monday,2027-W10,BUILD,SPRINTS,END+SPRINT (40-50g/h),SPRINTS + END (40-50G/H),105.48,0.749501773451024,112.7,2022-03-07,"Warmup
 - 16m 130-160w
 
-Main Set 10x
+Main Set
+- 10s 580w
+- 6m50s 130w
+- 10s 580w
+- 6m50s 130w
+- 10s 580w
+- 6m50s 130w
+- 10s 580w
+- 6m50s 130w
+- 10s 580w
+- 6m50s 130w
+- 10s 580w
+- 6m50s 130w
+- 10s 580w
+- 6m50s 130w
+- 10s 580w
+- 6m50s 130w
+- 10s 580w
+- 6m50s 130w
 - 10s 580w
 - 6m50s 130w
 
@@ -515,8 +661,8 @@ Cooldown
 - 10m 155-160w
 
 Main Set
-
-2x
+- 15m 220w
+- 10m 130w
 - 15m 220w
 - 10m 130w
 
@@ -531,8 +677,8 @@ Cooldown
 - 45m 130-140w
 
 Main Set
-
-2x
+- 20m 205-220w
+- 10m 130w
 - 20m 205-220w
 - 10m 130w
 
@@ -556,7 +702,17 @@ Sortir amb disponibilitat mitjana de hidrats.
 2027-03-16,Tuesday,2027-W11,BUILD,SPRINTS,END+SPRINT (40-50g/h),SPRINTS + END (40-50G/H),97.67,0.783296930786637,95.5,2022-03-15,"Warmup
 - 20m 130-160w
 
-Main Set 6x
+Main Set
+- 15s 580w
+- 6m45s 130w
+- 15s 580w
+- 6m45s 130w
+- 15s 580w
+- 6m45s 130w
+- 15s 580w
+- 6m45s 130w
+- 15s 580w
+- 6m45s 130w
 - 15s 580w
 - 6m45s 130w
 
@@ -570,8 +726,10 @@ Cooldown
 - 10m 155-160w
 
 Main Set
-
-3x
+- 12m 220w
+- 8m 130w
+- 12m 220w
+- 8m 130w
 - 12m 220w
 - 8m 130w
 
@@ -586,14 +744,14 @@ Cooldown
 - 45m 130-140w
 
 Main Set
-
-2x
+- 20m 205-220w
+- 10m 130w
 - 20m 205-220w
 - 10m 130w
 
 - 30m 130-150w
-
-2x
+- 10m 220-230w
+- 10m
 - 10m 220-230w
 - 10m
 
@@ -614,7 +772,21 @@ Sortir amb disponibilitat mitjana de hidrats.
 2027-03-23,Tuesday,2027-W12,BUILD,SPRINTS,END+SPRINT (40-50g/h),SPRINTS + END (40-50G/H),120.91,0.774712477791225,120.9,2022-03-22,"Warmup
 - 20m 130-160w
 
-Main Set 8x
+Main Set
+- 15s 580w
+- 6m45s 130w
+- 15s 580w
+- 6m45s 130w
+- 15s 580w
+- 6m45s 130w
+- 15s 580w
+- 6m45s 130w
+- 15s 580w
+- 6m45s 130w
+- 15s 580w
+- 6m45s 130w
+- 15s 580w
+- 6m45s 130w
 - 15s 580w
 - 6m45s 130w
 
@@ -628,8 +800,12 @@ Cooldown
 - 10m 155-160w
 
 Main Set
-
-4x
+- 10m 220w
+- 5m 130w
+- 10m 220w
+- 5m 130w
+- 10m 220w
+- 5m 130w
 - 10m 220w
 - 5m 130w
 
@@ -651,7 +827,11 @@ Sortir amb disponibilitat mitjana de hidrats.
 2027-03-28,Sunday,2027-W12,BUILD,FTP,FTP/CP+stamina (30'TIZ),FTP/CP STAMINA (30'TIZ),224.73,0.702648117782404,273.1,2022-03-27,"Warmup
 - 180m 130-140w
 
-Main Set 3x
+Main Set
+- 10m 220-230w
+- 10m
+- 10m 220-230w
+- 10m
 - 10m 220-230w
 - 10m
 
@@ -663,7 +843,13 @@ Cooldown
 2027-03-30,Tuesday,2027-W13,BUILD,SPRINTS,"END+""Winfield-Almquist"" SPRINTS (60g/h)",SPRINTS + END (WINFIELD-ALMQUIST 60G/H),95.04,0.738723657296979,104.5,2022-03-29,"Warmup
 - 30m 130-140w
 
-Main Set 4x
+Main Set
+- 30s 440w
+- 9m30s 130w
+- 30s 440w
+- 9m30s 130w
+- 30s 440w
+- 9m30s 130w
 - 30s 440w
 - 9m30s 130w
 
@@ -686,8 +872,10 @@ Sortir amb disponibilitat mitjana de hidrats.
 - 10m 155-160w
 
 Main Set
-
-3x
+- 15m 220w
+- 10m 130w
+- 15m 220w
+- 10m 130w
 - 15m 220w
 - 10m 130w
 
@@ -701,7 +889,9 @@ Cooldown
 2027-04-04,Sunday,2027-W13,BUILD,FTP,FTP/CP+stamina (30'TIZ),FTP/CP STAMINA (30'TIZ),210.86,0.706985273410428,253.1,2022-04-03,"Warmup
 - 160m 130-140w
 
-Main Set 2x
+Main Set
+- 15m 220-230w
+- 10m
 - 15m 220-230w
 - 10m
 
@@ -721,7 +911,17 @@ Sortir amb disponibilitat mitjana de hidrats.
 2027-04-06,Tuesday,2027-W14,BUILD,SPRINTS,"END+""Winfield-Almquist"" SPRINTS (60g/h)",SPRINTS + END (WINFIELD-ALMQUIST 60G/H),109.26,0.791237370946804,104.7,2022-04-05,"Warmup
 - 20m 130-140w
 
-Main Set 6x
+Main Set
+- 30s 440w
+- 9m30s 130w
+- 30s 440w
+- 9m30s 130w
+- 30s 440w
+- 9m30s 130w
+- 30s 440w
+- 9m30s 130w
+- 30s 440w
+- 9m30s 130w
 - 30s 440w
 - 9m30s 130w
 
@@ -734,7 +934,9 @@ Cooldown
 2027-04-10,Saturday,2027-W14,BUILD,FTP,FTP/CP+stamina (40'TIZ),FTP/CP STAMINA (40'TIZ),220.83,0.720566597125791,255.2,2022-04-09,"Warmup
 - 140m 130-140w
 
-Main Set 2x
+Main Set
+- 20m 220-230w
+- 10m
 - 20m 220-230w
 - 10m
 
@@ -786,7 +988,17 @@ Sortir amb disponibilitat mitjana de hidrats.
 2027-04-23,Friday,2027-W16,BUILD,SPRINTS,END+SPRINT (40-50g/h),SPRINTS + END (40-50G/H),98.66,0.805486750051406,91.2,2022-04-22,"Warmup
 - 20m 130-160w
 
-Main Set 6x
+Main Set
+- 20s 580w
+- 6m40s 130w
+- 20s 580w
+- 6m40s 130w
+- 20s 580w
+- 6m40s 130w
+- 20s 580w
+- 6m40s 130w
+- 20s 580w
+- 6m40s 130w
 - 20s 580w
 - 6m40s 130w
 
@@ -798,7 +1010,11 @@ Cooldown
 2027-04-25,Sunday,2027-W16,BUILD,FTP,FTP/CP+stamina (45'TIZ),FTP/CP STAMINA (45'TIZ),237.98,0.752154297434447,252.4,2022-04-24,"Warmup
 - 120m 130-140w
 
-Main Set 3x
+Main Set
+- 15m 220-230w
+- 15m
+- 15m 220-230w
+- 15m
 - 15m 220-230w
 - 15m
 
@@ -810,7 +1026,21 @@ Cooldown
 2027-04-27,Tuesday,2027-W17,BUILD,SPRINTS,END+SPRINT (40-50g/h),SPRINTS + END (40-50G/H),108.82,0.748471764140173,116.5,2022-04-26,"Warmup
 - 20m 130-160w
 
-Main Set 8x
+Main Set
+- 20s 580w
+- 6m40s 130w
+- 20s 580w
+- 6m40s 130w
+- 20s 580w
+- 6m40s 130w
+- 20s 580w
+- 6m40s 130w
+- 20s 580w
+- 6m40s 130w
+- 20s 580w
+- 6m40s 130w
+- 20s 580w
+- 6m40s 130w
 - 20s 580w
 - 6m40s 130w
 
@@ -825,14 +1055,38 @@ Cooldown
 - 15m 165-175w
 
 Main Set
-
-8x
+- 30s 290-305w
+- 30s 140-150w
+- 30s 290-305w
+- 30s 140-150w
+- 30s 290-305w
+- 30s 140-150w
+- 30s 290-305w
+- 30s 140-150w
+- 30s 290-305w
+- 30s 140-150w
+- 30s 290-305w
+- 30s 140-150w
+- 30s 290-305w
+- 30s 140-150w
 - 30s 290-305w
 - 30s 140-150w
 
 - 8m 130w
-
-8x
+- 30s 290-305w
+- 30s 140-150w
+- 30s 290-305w
+- 30s 140-150w
+- 30s 290-305w
+- 30s 140-150w
+- 30s 290-305w
+- 30s 140-150w
+- 30s 290-305w
+- 30s 140-150w
+- 30s 290-305w
+- 30s 140-150w
+- 30s 290-305w
+- 30s 140-150w
 - 30s 290-305w
 - 30s 140-150w
 
@@ -846,7 +1100,13 @@ Cooldown
 2027-04-30,Friday,2027-W17,BUILD,FTP,FTP/CP+stamina (48'TIZ),FTP/CP STAMINA (48'TIZ),234.37,0.741366245675191,255.9,2022-04-29,"Warmup
 - 120m 130-140w
 
-Main Set 4x
+Main Set
+- 12m 220-230w
+- 12m
+- 12m 220-230w
+- 12m
+- 12m 220-230w
+- 12m
 - 12m 220-230w
 - 12m
 
@@ -858,7 +1118,17 @@ Cooldown
 2027-05-04,Tuesday,2027-W18,BUILD,SPRINTS,END+SPRINT (40-50g/h),SPRINTS + END (40-50G/H),80.05,0.712256314707726,94.7,2022-05-03,"Warmup
 - 20m 130-160w
 
-Main Set 6x
+Main Set
+- 10s 695w
+- 7m50s 130w
+- 10s 695w
+- 7m50s 130w
+- 10s 695w
+- 7m50s 130w
+- 10s 695w
+- 7m50s 130w
+- 10s 695w
+- 7m50s 130w
 - 10s 695w
 - 7m50s 130w
 
@@ -872,14 +1142,46 @@ Cooldown
 - 15m 165-175w
 
 Main Set
-
-10x
+- 30s 290-305w
+- 30s 140-150w
+- 30s 290-305w
+- 30s 140-150w
+- 30s 290-305w
+- 30s 140-150w
+- 30s 290-305w
+- 30s 140-150w
+- 30s 290-305w
+- 30s 140-150w
+- 30s 290-305w
+- 30s 140-150w
+- 30s 290-305w
+- 30s 140-150w
+- 30s 290-305w
+- 30s 140-150w
+- 30s 290-305w
+- 30s 140-150w
 - 30s 290-305w
 - 30s 140-150w
 
 - 8m 130w
-
-10x
+- 30s 290-305w
+- 30s 140-150w
+- 30s 290-305w
+- 30s 140-150w
+- 30s 290-305w
+- 30s 140-150w
+- 30s 290-305w
+- 30s 140-150w
+- 30s 290-305w
+- 30s 140-150w
+- 30s 290-305w
+- 30s 140-150w
+- 30s 290-305w
+- 30s 140-150w
+- 30s 290-305w
+- 30s 140-150w
+- 30s 290-305w
+- 30s 140-150w
 - 30s 290-305w
 - 30s 140-150w
 
@@ -901,7 +1203,21 @@ Sortir amb disponibilitat mitjana de hidrats.
 2027-05-11,Tuesday,2027-W19,BUILD,SPRINTS,END+SPRINT (40-50g/h),SPRINTS + END (40-50G/H),99.27,0.731152054781736,111.4,2022-05-10,"Warmup
 - 20m 130-160w
 
-Main Set 8x
+Main Set
+- 10s 695w
+- 7m50s 130w
+- 10s 695w
+- 7m50s 130w
+- 10s 695w
+- 7m50s 130w
+- 10s 695w
+- 7m50s 130w
+- 10s 695w
+- 7m50s 130w
+- 10s 695w
+- 7m50s 130w
+- 10s 695w
+- 7m50s 130w
 - 10s 695w
 - 7m50s 130w
 
@@ -914,20 +1230,52 @@ Cooldown
 - 20m 135-140w
 
 Main Set
-
-2x
+- 10m 205-220w
+- 5m
 - 10m 205-220w
 - 5m
 
 - 20m 135-140w
-
-10x
+- 30s 280-290w
+- 30s 140-150w
+- 30s 280-290w
+- 30s 140-150w
+- 30s 280-290w
+- 30s 140-150w
+- 30s 280-290w
+- 30s 140-150w
+- 30s 280-290w
+- 30s 140-150w
+- 30s 280-290w
+- 30s 140-150w
+- 30s 280-290w
+- 30s 140-150w
+- 30s 280-290w
+- 30s 140-150w
+- 30s 280-290w
+- 30s 140-150w
 - 30s 280-290w
 - 30s 140-150w
 
 - 10m
-
-10x
+- 30s 280-290w
+- 30s 140-150w
+- 30s 280-290w
+- 30s 140-150w
+- 30s 280-290w
+- 30s 140-150w
+- 30s 280-290w
+- 30s 140-150w
+- 30s 280-290w
+- 30s 140-150w
+- 30s 280-290w
+- 30s 140-150w
+- 30s 280-290w
+- 30s 140-150w
+- 30s 280-290w
+- 30s 140-150w
+- 30s 280-290w
+- 30s 140-150w
 - 30s 280-290w
 - 30s 140-150w
 
@@ -940,14 +1288,20 @@ Cooldown
 - 30m 135-140w
 
 Main Set
-
-3x
+- 10m 205-220w
+- 5m
+- 10m 205-220w
+- 5m
 - 10m 205-220w
 - 5m
 
 - 30m 135-140w
-
-4x
+- 3m 250-265w
+- 5m
+- 3m 250-265w
+- 5m
+- 3m 250-265w
+- 5m
 - 3m 250-265w
 - 5m
 
@@ -967,7 +1321,17 @@ Sortir amb disponibilitat mitjana de hidrats.
 2027-05-19,Wednesday,2027-W20,BUILD,SPRINTS,END+SPRINT (40-50g/h),SPRINTS + END (40-50G/H),48.11,0.516002249781931,108.4,2022-05-18,"Warmup
 - 30m 130-160w
 
-Main Set 6x
+Main Set
+- 15s 695w
+- 7m45s 130w
+- 15s 695w
+- 7m45s 130w
+- 15s 695w
+- 7m45s 130w
+- 15s 695w
+- 7m45s 130w
+- 15s 695w
+- 7m45s 130w
 - 15s 695w
 - 7m45s 130w
 
@@ -980,20 +1344,54 @@ Cooldown
 - 30m 135-140w
 
 Main Set
-
-3x
+- 10m 205-220w
+- 5m
+- 10m 205-220w
+- 5m
 - 10m 205-220w
 - 5m
 
 - 30m 135-140w
-
-10x
+- 20s 280-290w
+- 40s 140-150w
+- 20s 280-290w
+- 40s 140-150w
+- 20s 280-290w
+- 40s 140-150w
+- 20s 280-290w
+- 40s 140-150w
+- 20s 280-290w
+- 40s 140-150w
+- 20s 280-290w
+- 40s 140-150w
+- 20s 280-290w
+- 40s 140-150w
+- 20s 280-290w
+- 40s 140-150w
+- 20s 280-290w
+- 40s 140-150w
 - 20s 280-290w
 - 40s 140-150w
 
 - 10m
-
-10x
+- 20s 280-290w
+- 40s 140-150w
+- 20s 280-290w
+- 40s 140-150w
+- 20s 280-290w
+- 40s 140-150w
+- 20s 280-290w
+- 40s 140-150w
+- 20s 280-290w
+- 40s 140-150w
+- 20s 280-290w
+- 40s 140-150w
+- 20s 280-290w
+- 40s 140-150w
+- 20s 280-290w
+- 40s 140-150w
+- 20s 280-290w
+- 40s 140-150w
 - 20s 280-290w
 - 40s 140-150w
 
@@ -1013,7 +1411,21 @@ Sortir amb disponibilitat mitjana de hidrats.
 2027-05-26,Wednesday,2027-W21,BUILD,SPRINTS,END+SPRINT (40-50g/h),SPRINTS + END (40-50G/H),121.88,0.74627721604102,131.3,2022-05-25,"Warmup
 - 30m 130-160w
 
-Main Set 8x
+Main Set
+- 15s 695w
+- 7m45s 130w
+- 15s 695w
+- 7m45s 130w
+- 15s 695w
+- 7m45s 130w
+- 15s 695w
+- 7m45s 130w
+- 15s 695w
+- 7m45s 130w
+- 15s 695w
+- 7m45s 130w
+- 15s 695w
+- 7m45s 130w
 - 15s 695w
 - 7m45s 130w
 
@@ -1026,20 +1438,52 @@ Cooldown
 - 30m 135-140w
 
 Main Set
-
-2x
+- 15m 205-220w
+- 15m
 - 15m 205-220w
 - 15m
 
 - 30m 135-140w
-
-10x
+- 30s 280-290w
+- 1m 140-150w
+- 30s 280-290w
+- 1m 140-150w
+- 30s 280-290w
+- 1m 140-150w
+- 30s 280-290w
+- 1m 140-150w
+- 30s 280-290w
+- 1m 140-150w
+- 30s 280-290w
+- 1m 140-150w
+- 30s 280-290w
+- 1m 140-150w
+- 30s 280-290w
+- 1m 140-150w
+- 30s 280-290w
+- 1m 140-150w
 - 30s 280-290w
 - 1m 140-150w
 
 - 10m
-
-10x
+- 30s 280-290w
+- 1m 140-150w
+- 30s 280-290w
+- 1m 140-150w
+- 30s 280-290w
+- 1m 140-150w
+- 30s 280-290w
+- 1m 140-150w
+- 30s 280-290w
+- 1m 140-150w
+- 30s 280-290w
+- 1m 140-150w
+- 30s 280-290w
+- 1m 140-150w
+- 30s 280-290w
+- 1m 140-150w
+- 30s 280-290w
+- 1m 140-150w
 - 30s 280-290w
 - 1m 140-150w
 
@@ -1067,7 +1511,21 @@ Sortir amb disponibilitat mitjana de hidrats.
 2027-06-02,Wednesday,2027-W22,BUILD,SPRINTS,END+SPRINT (40-50g/h),SPRINTS + END (40-50G/H),112.49,0.699371607002086,138.0,2022-06-01,"Warmup
 - 30m 130-160w
 
-Main Set 8x
+Main Set
+- 15s 695w
+- 9m45s 130w
+- 15s 695w
+- 9m45s 130w
+- 15s 695w
+- 9m45s 130w
+- 15s 695w
+- 9m45s 130w
+- 15s 695w
+- 9m45s 130w
+- 15s 695w
+- 9m45s 130w
+- 15s 695w
+- 9m45s 130w
 - 15s 695w
 - 9m45s 130w
 
@@ -1080,20 +1538,54 @@ Cooldown
 - 30m 135-140w
 
 Main Set
-
-3x
+- 12m 205-220w
+- 8m
+- 12m 205-220w
+- 8m
 - 12m 205-220w
 - 8m
 
 - 30m 135-140w
-
-10x
+- 30s 280-290w
+- 1m 140-150w
+- 30s 280-290w
+- 1m 140-150w
+- 30s 280-290w
+- 1m 140-150w
+- 30s 280-290w
+- 1m 140-150w
+- 30s 280-290w
+- 1m 140-150w
+- 30s 280-290w
+- 1m 140-150w
+- 30s 280-290w
+- 1m 140-150w
+- 30s 280-290w
+- 1m 140-150w
+- 30s 280-290w
+- 1m 140-150w
 - 30s 280-290w
 - 1m 140-150w
 
 - 10m
-
-10x
+- 20s 280-290w
+- 40s 140-150w
+- 20s 280-290w
+- 40s 140-150w
+- 20s 280-290w
+- 40s 140-150w
+- 20s 280-290w
+- 40s 140-150w
+- 20s 280-290w
+- 40s 140-150w
+- 20s 280-290w
+- 40s 140-150w
+- 20s 280-290w
+- 40s 140-150w
+- 20s 280-290w
+- 40s 140-150w
+- 20s 280-290w
+- 40s 140-150w
 - 20s 280-290w
 - 40s 140-150w
 
@@ -1115,7 +1607,21 @@ Sortir amb disponibilitat mitjana de hidrats.
 2027-06-07,Monday,2027-W23,SPECIFIC,SPRINTS,END+SPRINT (40-50g/h),SPRINTS + END (40-50G/H),151.31,0.693902268327995,188.5,2022-06-06,"Warmup
 - 45m 130-160w
 
-Main Set 8x
+Main Set
+- 15s 695w
+- 9m45s 130w
+- 15s 695w
+- 9m45s 130w
+- 15s 695w
+- 9m45s 130w
+- 15s 695w
+- 9m45s 130w
+- 15s 695w
+- 9m45s 130w
+- 15s 695w
+- 9m45s 130w
+- 15s 695w
+- 9m45s 130w
 - 15s 695w
 - 9m45s 130w
 
@@ -1140,7 +1646,17 @@ amb cadencia entre 85-90rpm
 2027-06-14,Monday,2027-W24,SPECIFIC,SPRINTS,END+SPRINT (40-50g/h),SPRINTS + END (40-50G/H),97.85,0.684391749401189,125.3,2022-06-13,"Warmup
 - 30m 130-160w
 
-Main Set 6x
+Main Set
+- 15s 695w
+- 9m45s 130w
+- 15s 695w
+- 9m45s 130w
+- 15s 695w
+- 9m45s 130w
+- 15s 695w
+- 9m45s 130w
+- 15s 695w
+- 9m45s 130w
 - 15s 695w
 - 9m45s 130w
 
@@ -1165,20 +1681,52 @@ amb cadencia entre 85-90rpm
 - 30m 135-140w
 
 Main Set
-
-2x
+- 20m 205-220w
+- 15m
 - 20m 205-220w
 - 15m
 
 - 30m 135-140w
-
-10x
+- 30s 280-290w
+- 1m 140-150w
+- 30s 280-290w
+- 1m 140-150w
+- 30s 280-290w
+- 1m 140-150w
+- 30s 280-290w
+- 1m 140-150w
+- 30s 280-290w
+- 1m 140-150w
+- 30s 280-290w
+- 1m 140-150w
+- 30s 280-290w
+- 1m 140-150w
+- 30s 280-290w
+- 1m 140-150w
+- 30s 280-290w
+- 1m 140-150w
 - 30s 280-290w
 - 1m 140-150w
 
 - 10m
-
-10x
+- 30s 280-290w
+- 1m 140-150w
+- 30s 280-290w
+- 1m 140-150w
+- 30s 280-290w
+- 1m 140-150w
+- 30s 280-290w
+- 1m 140-150w
+- 30s 280-290w
+- 1m 140-150w
+- 30s 280-290w
+- 1m 140-150w
+- 30s 280-290w
+- 1m 140-150w
+- 30s 280-290w
+- 1m 140-150w
+- 30s 280-290w
+- 1m 140-150w
 - 30s 280-290w
 - 1m 140-150w
 
@@ -1190,7 +1738,21 @@ Cooldown
 2027-06-21,Monday,2027-W25,SPECIFIC,SPRINTS,END+SPRINT (40-50g/h),SPRINTS + END (40-50G/H),121.37,0.706965778159205,145.7,2022-06-20,"Warmup
 - 30m 130-160w
 
-Main Set 8x
+Main Set
+- 15s 695w
+- 9m45s 130w
+- 15s 695w
+- 9m45s 130w
+- 15s 695w
+- 9m45s 130w
+- 15s 695w
+- 9m45s 130w
+- 15s 695w
+- 9m45s 130w
+- 15s 695w
+- 9m45s 130w
+- 15s 695w
+- 9m45s 130w
 - 15s 695w
 - 9m45s 130w
 
@@ -1215,14 +1777,22 @@ amb cadencia entre 85-90rpm
 - 30m 135-140w
 
 Main Set
-
-3x
+- 15m 205-220w
+- 15m
+- 15m 205-220w
+- 15m
 - 15m 205-220w
 - 15m
 
 - 30m 135-140w
-
-5x
+- 2m 245-255w
+- 6m
+- 2m 245-255w
+- 6m
+- 2m 245-255w
+- 6m
+- 2m 245-255w
+- 6m
 - 2m 245-255w
 - 6m
 
@@ -1242,7 +1812,25 @@ Sortir amb disponibilitat mitjana de hidrats.
 2027-06-29,Tuesday,2027-W26,SPECIFIC,SPRINTS,END+SPRINT (40-50g/h),SPRINTS + END (40-50G/H),117.69,0.680282764206469,152.6,2022-06-28,"Warmup
 - 30m 130-160w
 
-Main Set 10x
+Main Set
+- 15s 695w
+- 9m45s 130w
+- 15s 695w
+- 9m45s 130w
+- 15s 695w
+- 9m45s 130w
+- 15s 695w
+- 9m45s 130w
+- 15s 695w
+- 9m45s 130w
+- 15s 695w
+- 9m45s 130w
+- 15s 695w
+- 9m45s 130w
+- 15s 695w
+- 9m45s 130w
+- 15s 695w
+- 9m45s 130w
 - 15s 695w
 - 9m45s 130w
 
@@ -1256,14 +1844,16 @@ Cooldown
 - 30m 135-140w
 
 Main Set
-
-2x
+- 15m 205-220w
+- 15m
 - 15m 205-220w
 - 15m
 
 - 30m 135-140w
-
-3x
+- 5m 245-255w
+- 6m
+- 5m 245-255w
+- 6m
 - 5m 245-255w
 - 6m
 
@@ -1276,7 +1866,13 @@ Cooldown
 2027-07-11,Sunday,2027-W27,SPECIFIC,FTP,FTP EXT+ BURST,FTP EXT + BURSTS,85.21,0.655603445575034,118.9,2022-07-10,"Warmup
 - 45m 130-150w
 
-Main Set 3x
+Main Set
+- 30s 350w
+- 7m30s 210-230w
+- 8m
+- 30s 350w
+- 7m30s 210-230w
+- 8m
 - 30s 350w
 - 7m30s 210-230w
 - 8m
@@ -1290,18 +1886,43 @@ Cooldown
 - 30m 130-150w
 
 Main Set
-
-8x
+- 30s 315w
+- 30s 130-135w
+- 30s 315w
+- 30s 130-135w
+- 30s 315w
+- 30s 130-135w
+- 30s 315w
+- 30s 130-135w
+- 30s 315w
+- 30s 130-135w
+- 30s 315w
+- 30s 130-135w
+- 30s 315w
+- 30s 130-135w
 - 30s 315w
 - 30s 130-135w
 
 - 20m
-
-8x
+- 30s 315w
+- 30s 130-135w
+- 30s 315w
+- 30s 130-135w
+- 30s 315w
+- 30s 130-135w
+- 30s 315w
+- 30s 130-135w
+- 30s 315w
+- 30s 130-135w
+- 30s 315w
+- 30s 130-135w
+- 30s 315w
+- 30s 130-135w
 - 30s 315w
 - 30s 130-135w
 
-2x
+- 5m 250-255w
+- 5m
 - 5m 250-255w
 - 5m
 
@@ -1315,7 +1936,17 @@ Cooldown
 2027-07-21,Wednesday,2027-W29,UNLOAD,FTP,FRC INT,FTP FRC INT,115.1,0.754052664152954,121.5,2022-07-20,"Warmup
 - 30m 130-160w
 
-Main Set 6x
+Main Set
+- 30s 405w
+- 9m30s 130w
+- 30s 405w
+- 9m30s 130w
+- 30s 405w
+- 9m30s 130w
+- 30s 405w
+- 9m30s 130w
+- 30s 405w
+- 9m30s 130w
 - 30s 405w
 - 9m30s 130w
 
@@ -1336,18 +1967,43 @@ Sortir amb disponibilitat mitjana de hidrats.
 - 30m 130-150w
 
 Main Set
-
-8x
+- 30s 315w
+- 30s 130-135w
+- 30s 315w
+- 30s 130-135w
+- 30s 315w
+- 30s 130-135w
+- 30s 315w
+- 30s 130-135w
+- 30s 315w
+- 30s 130-135w
+- 30s 315w
+- 30s 130-135w
+- 30s 315w
+- 30s 130-135w
 - 30s 315w
 - 30s 130-135w
 
 - 20m
-
-8x
+- 30s 315w
+- 30s 130-135w
+- 30s 315w
+- 30s 130-135w
+- 30s 315w
+- 30s 130-135w
+- 30s 315w
+- 30s 130-135w
+- 30s 315w
+- 30s 130-135w
+- 30s 315w
+- 30s 130-135w
+- 30s 315w
+- 30s 130-135w
 - 30s 315w
 - 30s 130-135w
 
-2x
+- 5m 250-255w
+- 5m
 - 5m 250-255w
 - 5m
 
@@ -1361,7 +2017,21 @@ Cooldown
 2027-07-29,Thursday,2027-W30,UNLOAD,FTP,FRC INT,FTP FRC INT,107.22,0.694785877447437,133.3,2022-07-28,"Warmup
 - 30m 130-160w
 
-Main Set 8x
+Main Set
+- 30s 405w
+- 9m30s 130w
+- 30s 405w
+- 9m30s 130w
+- 30s 405w
+- 9m30s 130w
+- 30s 405w
+- 9m30s 130w
+- 30s 405w
+- 9m30s 130w
+- 30s 405w
+- 9m30s 130w
+- 30s 405w
+- 9m30s 130w
 - 30s 405w
 - 9m30s 130w
 
@@ -1383,14 +2053,46 @@ Sortir amb disponibilitat mitjana de hidrats.
 - 30m 130-150w
 
 Main Set
-
-10x
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
 - 30s 315w
 - 1m 130-135w
 
 - 20m
-
-10x
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
 - 30s 315w
 - 1m 130-135w
 
@@ -1403,14 +2105,18 @@ Cooldown
 - 30m 130-150w
 
 Main Set
-
-3x
+- 5m 250-255w
+- 5m
+- 5m 250-255w
+- 5m
 - 5m 250-255w
 - 5m
 
 - 30m
-
-3x
+- 5m 250-255w
+- 5m
+- 5m 250-255w
+- 5m
 - 5m 250-255w
 - 5m
 
@@ -1431,14 +2137,66 @@ Sortir amb disponibilitat mitjana de hidrats.
 - 30m 130-150w
 
 Main Set
-
-15x
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
 - 30s 315w
 - 1m 130-135w
 
 - 20m
-
-15x
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
+- 30s 315w
+- 1m 130-135w
 - 30s 315w
 - 1m 130-135w
 
@@ -1451,14 +2209,14 @@ Cooldown
 - 30m 130-150w
 
 Main Set
-
-2x
+- 5m 250-255w
+- 5m
 - 5m 250-255w
 - 5m
 
 - 30m
-
-2x
+- 10m 220-245w
+- 10m
 - 10m 220-245w
 - 10m
 
@@ -1478,7 +2236,21 @@ Sortir amb disponibilitat mitjana de hidrats.
 2027-08-17,Tuesday,2027-W33,RAMP,SPRINTS,END+SPRINT (40-50g/h),SPRINTS + END (40-50G/H),141.57,0.691972640741027,177.4,2022-08-16,"Warmup
 - 30m 130-160w
 
-Main Set 8x
+Main Set
+- 20s 580w
+- 14m40s 130w
+- 20s 580w
+- 14m40s 130w
+- 20s 580w
+- 14m40s 130w
+- 20s 580w
+- 14m40s 130w
+- 20s 580w
+- 14m40s 130w
+- 20s 580w
+- 14m40s 130w
+- 20s 580w
+- 14m40s 130w
 - 20s 580w
 - 14m40s 130w
 
@@ -1491,14 +2263,18 @@ Cooldown
 - 30m 130-150w
 
 Main Set
-
-3x
+- 4m 250-255w
+- 4m
+- 4m 250-255w
+- 4m
 - 4m 250-255w
 - 4m
 
 - 30m
-
-3x
+- 8m 220-245w
+- 12m
+- 8m 220-245w
+- 12m
 - 8m 220-245w
 - 12m
 
@@ -1615,7 +2391,17 @@ Cooldown
 2027-09-06,Monday,2027-W36,SHARPEN,FTP,mFTP pace (24'TIZ),FTP PACE (24'TIZ),102.38,0.735862370907424,113.4,2022-10-17,"Warmup
 - 45m 130-150w
 
-Main Set 6x
+Main Set
+- 4m 225-230w
+- 1m
+- 4m 225-230w
+- 1m
+- 4m 225-230w
+- 1m
+- 4m 225-230w
+- 1m
+- 4m 225-230w
+- 1m
 - 4m 225-230w
 - 1m
 
@@ -1628,14 +2414,22 @@ Cooldown
 - 45m 130-150w
 
 Main Set
-
-4x
+- 4m 225-230w
+- 1m
+- 4m 225-230w
+- 1m
+- 4m 225-230w
+- 1m
 - 4m 225-230w
 - 1m
 
 - 10m
-
-4x
+- 4m 225-230w
+- 1m
+- 4m 225-230w
+- 1m
+- 4m 225-230w
+- 1m
 - 4m 225-230w
 - 1m
 
@@ -1656,14 +2450,26 @@ Sortir amb disponibilitat mitjana de hidrats.
 - 45m 130-150w
 
 Main Set
-
-5x
+- 4m 225-230w
+- 1m
+- 4m 225-230w
+- 1m
+- 4m 225-230w
+- 1m
+- 4m 225-230w
+- 1m
 - 4m 225-230w
 - 1m
 
 - 20m
-
-5x
+- 4m 225-230w
+- 1m
+- 4m 225-230w
+- 1m
+- 4m 225-230w
+- 1m
+- 4m 225-230w
+- 1m
 - 4m 225-230w
 - 1m
 
@@ -1676,8 +2482,8 @@ Cooldown
 - 30m 130-150w
 
 Main Set
-
-2x
+- 10m 210-220w
+- 10m
 - 10m 210-220w
 - 10m
 

@@ -576,38 +576,32 @@ def _emit_block(m, body, label, items, residue) -> int:
 
 
 def _render(items) -> list:
-    """Item tree -> intervals.icu lines (repeat blocks padded with blanks)."""
+    """Item tree -> flat intervals.icu lines.
+
+    Every repeat is expanded into n copies of its inner steps. No 'Nx'
+    header is ever written: the athlete confirmed (2026-12-12) that on
+    his setup intervals.icu/Wahoo collapse an 'Nx' block into a single
+    stuck-at-first-rep interval instead of n separate reps, so the only
+    unambiguous form is one step per line.
+    """
     out = []
     for it in items:
         if it[0] == "step":
             out.append(_step(it[1], it[2]))
         else:
             _, n, inner = it
-            out.append(f"{n}x")
-            out.extend(_render(inner))
+            for _ in range(max(int(n), 1)):
+                out.extend(_render(inner))
             out.append("")
-    # one empty line before every repeat block
-    padded = []
-    for line in out:
-        if re.fullmatch(r"\d+x", line) and padded and padded[-1] != "":
-            padded.append("")
-        padded.append(line)
-    while padded and padded[-1] == "":
-        padded.pop()
-    return padded
+    while out and out[-1] == "":
+        out.pop()
+    return out
 
 
 def _render_section(label, items) -> list:
-    """One source section -> header + steps, repeat folded into the header
-    when it is the section's only item."""
+    """One source section -> header + flat steps (repeats expanded)."""
     hdr = _HEADERS.get(label, "Main Set")
-    body = _render(items)
-    if len(items) == 1 and items[0][0] == "repeat":
-        body[0] = f"{hdr} {items[0][1]}x"
-        return body
-    if body and re.fullmatch(r"\d+x", body[0]):
-        body.insert(0, "")
-    return [hdr] + body
+    return [hdr] + _render(items)
 
 
 def total_secs(items) -> float:

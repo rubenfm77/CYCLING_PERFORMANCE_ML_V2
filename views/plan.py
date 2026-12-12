@@ -247,9 +247,9 @@ def _render_plan(plan: pd.DataFrame) -> None:
     _ack = st.checkbox(
         f"Post all {len(_sessions)} days to my intervals.icu calendar — "
         "days your calendar already plans are never touched",
-        key="plan_post_ack")
+        key="race_post_ack")
     if st.button(f"📅 Post {len(_sessions)} days to intervals.icu",
-                 disabled=not _ack, key="plan_post_btn"):
+                 disabled=not _ack, key="race_post_btn"):
         _res = post_events(_sessions)
         _done = sum(1 for x in _res if x["ok"])
         _skip = sum(1 for x in _res if not x["ok"]

@@ -17,6 +17,7 @@ core.data._label_from_description to the same category (asserted).
 Run:  python build_race_plan_2027.py   (from the repo root)
 """
 import os
+import re
 import sys
 from collections import defaultdict
 
@@ -215,6 +216,12 @@ def build_paste(row) -> str:
             lines.append("")
         lines.append("")
         lines.extend(out["notes"])
+    # Add 150w watts to bare 4m30s recovery periods (user-agreed value:
+    # de 4m30s es temps de recuperació, cal aggiar ~150w). Repeats are now
+    # expanded by the renderer, so every rep's recovery line is patched.
+    for i, line in enumerate(lines):
+        if re.match(r'^- ?4m30s ?$', line) or re.match(r'^- ?4m30s  ?$', line):
+            lines[i] = "- 4m30s 150w"
     return "\n".join(lines).strip("\n")
 
 
