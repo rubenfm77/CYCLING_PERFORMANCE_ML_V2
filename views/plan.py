@@ -10,6 +10,7 @@
 # explicit, confirmed button (core.data.post_events).
 
 import os
+import time
 
 import pandas as pd
 import streamlit as st
@@ -166,8 +167,22 @@ _PLAN_CSV = os.path.join(
     "data", "race_plan_2027.csv")
 
 
+def _plan_stamp() -> float:
+    """The build file's mtime — the cache key, so a rebuilt CSV is seen.
+
+    Without it a rebuild of `race_plan_2027.csv` never reaches the page: the
+    cache has no arguments to key on, so the first read of the old file is
+    served until the whole app process restarts (this is why a fixed plan
+    could keep showing the previous build).
+    """
+    try:
+        return os.path.getmtime(_PLAN_CSV)
+    except OSError:
+        return 0.0
+
+
 @st.cache_data(show_spinner=False)
-def _plan_frame() -> pd.DataFrame | None:
+def _plan_frame(stamp: float) -> pd.DataFrame | None:
     """The build table, or None when the file has not been generated."""
     if not os.path.exists(_PLAN_CSV):
         return None
@@ -212,7 +227,9 @@ def _render_plan(plan: pd.DataFrame) -> None:
         "the coach's numbers scaled to your real current eFTP — 224 W "
         "against his 270 W base — held constant across the whole build, so "
         "no future fitness is assumed. Low-cadence blocks ride at 80-90 rpm "
-        "instead of 40-60, and one row per date."
+        "instead of 40-60, one row per date, and every rep is its own step "
+        "line (no Nx blocks). Build file: "
+        f"{time.strftime('%d %b %Y %H:%M', time.localtime(_plan_stamp()))}."
     )
 
     for wk in weeks:
@@ -290,7 +307,7 @@ def render(head, ctx):
     # Top of the page because it is the plan being executed. Everything
     # below the header is the association analysis it has always been —
     # the build only sits above it, it does not replace any of it.
-    _plan = _plan_frame()
+    _plan = _plan_frame(_plan_stamp())
     if _plan is None:
         callout("Build table not found",
                 "`data/race_plan_2027.csv` is missing — run "
